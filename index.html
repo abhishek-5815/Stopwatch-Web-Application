@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="A precise, interactive stopwatch web application with lap tracking, pause/resume, and responsive design for workouts, sports, studying, and productivity." />
+  <title>Stopwatch — Precision Timer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Ambient background orbs -->
+  <div class="bg-orb bg-orb--1" aria-hidden="true"></div>
+  <div class="bg-orb bg-orb--2" aria-hidden="true"></div>
+  <div class="bg-orb bg-orb--3" aria-hidden="true"></div>
+
+  <main class="app" id="app">
+    <header class="app__header">
+      <div class="logo" id="logo">
+        <svg class="logo__icon" width="28" height="28" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+          <circle cx="14" cy="14" r="12" stroke="url(#logoGrad)" stroke-width="2.5" />
+          <line x1="14" y1="6" x2="14" y2="14" stroke="url(#logoGrad)" stroke-width="2.5" stroke-linecap="round" />
+          <line x1="14" y1="14" x2="20" y2="18" stroke="url(#logoGrad)" stroke-width="2" stroke-linecap="round" />
+          <defs>
+            <linearGradient id="logoGrad" x1="0" y1="0" x2="28" y2="28">
+              <stop stop-color="#a78bfa" />
+              <stop offset="1" stop-color="#6ee7b7" />
+            </linearGradient>
+          </defs>
+        </svg>
+        <span class="logo__text">Stopwatch</span>
+      </div>
+    </header>
+
+    <!-- Timer Display -->
+    <section class="timer" id="timer-section" aria-label="Stopwatch timer display">
+      <div class="timer__ring" id="timer-ring">
+        <svg class="timer__ring-svg" viewBox="0 0 300 300" aria-hidden="true">
+          <circle class="timer__ring-track" cx="150" cy="150" r="140" />
+          <circle class="timer__ring-progress" id="ring-progress" cx="150" cy="150" r="140" />
+        </svg>
+        <div class="timer__display" id="timer-display">
+          <span class="timer__hours" id="hours">00</span>
+          <span class="timer__sep">:</span>
+          <span class="timer__minutes" id="minutes">00</span>
+          <span class="timer__sep">:</span>
+          <span class="timer__seconds" id="seconds">00</span>
+          <span class="timer__ms-sep">.</span>
+          <span class="timer__ms" id="milliseconds">000</span>
+        </div>
+      </div>
+      <p class="timer__status" id="timer-status">Ready</p>
+    </section>
+
+    <!-- Controls -->
+    <section class="controls" id="controls-section" aria-label="Stopwatch controls">
+      <button class="btn btn--reset" id="btn-reset" title="Reset" aria-label="Reset stopwatch" disabled>
+        <svg class="btn__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="1 4 1 10 7 10" />
+          <path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10" />
+        </svg>
+      </button>
+
+      <button class="btn btn--start" id="btn-start" title="Start" aria-label="Start stopwatch">
+        <svg class="btn__icon btn__icon--play" viewBox="0 0 24 24" fill="currentColor">
+          <polygon points="6,3 20,12 6,21" />
+        </svg>
+      </button>
+
+      <button class="btn btn--pause" id="btn-pause" title="Pause" aria-label="Pause stopwatch" disabled>
+        <svg class="btn__icon" viewBox="0 0 24 24" fill="currentColor">
+          <rect x="5" y="3" width="5" height="18" rx="1" />
+          <rect x="14" y="3" width="5" height="18" rx="1" />
+        </svg>
+      </button>
+
+      <button class="btn btn--lap" id="btn-lap" title="Lap" aria-label="Record lap time" disabled>
+        <svg class="btn__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z" />
+          <line x1="4" y1="22" x2="4" y2="15" />
+        </svg>
+      </button>
+    </section>
+
+    <!-- Lap Times -->
+    <section class="laps" id="laps-section" aria-label="Lap times">
+      <div class="laps__header" id="laps-header">
+        <h2 class="laps__title">Lap Times</h2>
+        <span class="laps__count" id="lap-count">0 laps</span>
+      </div>
+      <ul class="laps__list" id="laps-list" role="list">
+        <!-- Lap items injected by JS -->
+      </ul>
+      <p class="laps__empty" id="laps-empty">
+        <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z" />
+          <line x1="4" y1="22" x2="4" y2="15" />
+        </svg>
+        <span>Press the lap button to record intervals</span>
+      </p>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
